@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: favorite_drink_postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: favorite_drink_db
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+    volumes:
+      - favorite_drink_data:/var/lib/postgresql/data
+
+volumes:
+  favorite_drink_data:
